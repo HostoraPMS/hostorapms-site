@@ -8,17 +8,21 @@
   <meta property="og:url" content="https://www.hostorapms.com/">
   <noscript><meta http-equiv="refresh" content="0; url=https://www.hostorapms.com/"></noscript>
   <script>
-    // A browser that still holds www's old address (GitHub Pages, until 1 Dec 2026) is sent back here by GitHub's
-    // www → bare-domain redirect. After two tries within half a minute it stays on this page and shows the link.
+    // Until 1 Dec 2026 GitHub Pages answered https://www.hostorapms.com/ with a permanent redirect to this domain, and
+    // a browser that saw it keeps it, so it comes straight back here. The second try therefore asks for www with ?v=…,
+    // an address that redirect never covered. After three tries within half a minute the page stops and shows the link.
     (function () {
-      var to = 'https://www.hostorapms.com/' + location.search + location.hash, n = 0;
+      var n = 0;
       try {
         var last = +sessionStorage.getItem('wwwAt') || 0;
         n = Date.now() - last < 30000 ? +sessionStorage.getItem('wwwTries') || 0 : 0;
         sessionStorage.setItem('wwwTries', n + 1);
         sessionStorage.setItem('wwwAt', Date.now());
       } catch (e) { }
-      if (n < 2) location.replace(to);
+      var search = location.search;
+      if (n > 0) search += (search ? '&' : '?') + 'v=' + Date.now();
+      window.wwwTarget = 'https://www.hostorapms.com/' + search + location.hash;
+      if (n < 3) location.replace(window.wwwTarget);
     })();
   </script>
   <style>
@@ -28,6 +32,7 @@
   </style>
 </head>
 <body>
-  <a href="https://www.hostorapms.com/">www.hostorapms.com</a>
+  <a id="www" href="https://www.hostorapms.com/">www.hostorapms.com</a>
+  <script>if (window.wwwTarget) document.getElementById('www').href = window.wwwTarget;</script>
 </body>
 </html>
