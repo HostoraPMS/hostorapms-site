@@ -6,8 +6,21 @@
   <title>Hostora · Hospitality Experts</title>
   <link rel="canonical" href="https://www.hostorapms.com/">
   <meta property="og:url" content="https://www.hostorapms.com/">
-  <meta http-equiv="refresh" content="0; url=https://www.hostorapms.com/">
-  <script>location.replace('https://www.hostorapms.com/' + location.search + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://www.hostorapms.com/"></noscript>
+  <script>
+    // A browser that still holds www's old address (GitHub Pages, until 1 Dec 2026) is sent back here by GitHub's
+    // www → bare-domain redirect. After two tries within half a minute it stays on this page and shows the link.
+    (function () {
+      var to = 'https://www.hostorapms.com/' + location.search + location.hash, n = 0;
+      try {
+        var last = +sessionStorage.getItem('wwwAt') || 0;
+        n = Date.now() - last < 30000 ? +sessionStorage.getItem('wwwTries') || 0 : 0;
+        sessionStorage.setItem('wwwTries', n + 1);
+        sessionStorage.setItem('wwwAt', Date.now());
+      } catch (e) { }
+      if (n < 2) location.replace(to);
+    })();
+  </script>
   <style>
     html, body { margin: 0; height: 100%; }
     body { background: #035537; display: grid; place-items: center; min-height: 100vh; font: 16px system-ui, sans-serif; }
